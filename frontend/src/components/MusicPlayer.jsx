@@ -31,6 +31,7 @@ const MusicPlayer = () => {
   const canPlayCleanupRef = useRef(null);
   const clickTimeoutRef = useRef(null);
   const lastTouchTimeRef = useRef(0);
+  const skipNextClickRef = useRef(false);
   const currentIndexRef = useRef(0);
   const isPlayingRef = useRef(false);
   const isActiveAreaRef = useRef(false);
@@ -118,7 +119,9 @@ const MusicPlayer = () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (isPlayingRef.current) {
+    const currentlyPlaying = isPlayingRef.current || !audio.paused;
+
+    if (currentlyPlaying) {
       clearPendingCanPlay();
       audio.pause();
       setIsPlaying(false);
@@ -140,7 +143,8 @@ const MusicPlayer = () => {
   }, []);
 
   const shuffleNextTrack = useCallback(() => {
-    const wasPlaying = isPlayingRef.current;
+    const audio = audioRef.current;
+    const wasPlaying = isPlayingRef.current || (audio ? !audio.paused : false);
     const nextIndex = getNextNonRepeatingIndex();
 
     currentIndexRef.current = nextIndex;
@@ -214,9 +218,10 @@ const MusicPlayer = () => {
     isActiveAreaRef.current = true;
     const now = Date.now();
 
-    if (now - lastTouchTimeRef.current < 350) {
+    if (now - lastTouchTimeRef.current < 360) {
       clearPendingClick();
       lastTouchTimeRef.current = 0;
+      skipNextClickRef.current = true;
       shuffleNextTrack();
       return;
     }
@@ -225,6 +230,12 @@ const MusicPlayer = () => {
   };
 
   const handleClick = (e) => {
+    if (skipNextClickRef.current) {
+      skipNextClickRef.current = false;
+      clearPendingClick();
+      return;
+    }
+
     if (e.detail === 0) {
       togglePlay();
       return;
