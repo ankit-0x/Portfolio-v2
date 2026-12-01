@@ -21,6 +21,14 @@ export default function Navbar() {
   const manualScrollTimerRef = useRef(null);
   const isManualScrollingRef = useRef(false);
 
+  const syncUrlHash = useCallback((sectionId) => {
+    if (!sectionId || typeof window === "undefined") return;
+    const nextHash = `#${sectionId}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, "", nextHash);
+    }
+  }, []);
+
   const updateActiveSection = useCallback(() => {
     if (isManualScrollingRef.current) return;
 
@@ -41,35 +49,32 @@ export default function Navbar() {
     const viewportHeight = window.innerHeight;
     const docHeight = document.documentElement.scrollHeight;
 
+    let resolvedId = sections[0].id;
+
     // 1. Near top of page -> Home
     if (scrollY < 80) {
-      setActiveSection("home");
-      return;
-    }
+      resolvedId = "home";
+    } else if (docHeight > 0 && scrollY + viewportHeight >= docHeight - 50) {
+      // 2. Near bottom of page -> Last section (Contact if present, else last nav section)
+      resolvedId = sections[sections.length - 1].id;
+    } else {
+      // 3. Trigger line below fixed navbar
+      const triggerLine = scrollY + 180;
+      for (let i = 0; i < sections.length; i++) {
+        const { id, el } = sections[i];
+        const sectionTop = el.getBoundingClientRect().top + scrollY;
 
-    // 2. Near bottom of page -> Last section (Contact if present, else last nav section)
-    if (docHeight > 0 && scrollY + viewportHeight >= docHeight - 50) {
-      setActiveSection(sections[sections.length - 1].id);
-      return;
-    }
-
-    // 3. Trigger line below fixed navbar
-    const triggerLine = scrollY + 180;
-    let currentId = sections[0].id;
-
-    for (let i = 0; i < sections.length; i++) {
-      const { id, el } = sections[i];
-      const sectionTop = el.getBoundingClientRect().top + scrollY;
-
-      if (sectionTop <= triggerLine) {
-        currentId = id;
-      } else {
-        break;
+        if (sectionTop <= triggerLine) {
+          resolvedId = id;
+        } else {
+          break;
+        }
       }
     }
 
-    setActiveSection(currentId);
-  }, []);
+    setActiveSection(resolvedId);
+    syncUrlHash(resolvedId);
+  }, [syncUrlHash]);
 
   useEffect(() => {
     let rafId = null;
@@ -102,7 +107,18 @@ export default function Navbar() {
   const handleNavigation = (sectionId) => {
     if (sectionId) {
       setActiveSection(sectionId);
+      syncUrlHash(sectionId);
       isManualScrollingRef.current = true;
+
+      if (sectionId === "home") {
+        const homeEl = document.getElementById("home");
+        if (homeEl) {
+          homeEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
       if (manualScrollTimerRef.current) {
         window.clearTimeout(manualScrollTimerRef.current);
       }
