@@ -28,7 +28,7 @@ app.use(
     },
     methods: ["GET", "POST"],
     allowedHeaders: ["Content-Type", "Authorization"],
-  })
+  }),
 );
 
 app.use(express.json());
@@ -37,6 +37,14 @@ mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
   .catch((err) => console.error("MongoDB Connection Error:", err));
+
+// Root Route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    message: "Portfolio API is running",
+  });
+});
 
 // Render Health Check Endpoint
 app.get("/health", (req, res) => {
