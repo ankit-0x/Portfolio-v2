@@ -19,7 +19,7 @@ const socials = [
   { Icon: FaYoutube, label: "YouTube", href: "https://www.youtube.com" },
   { Icon: FaXTwitter, label: "X", href: "https://x.com" },
   { Icon: FaLinkedinIn, label: "LinkedIn", href: "https://www.linkedin.com/in/ankit-kumar-devsec" },
-  { Icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com" },
+  { Icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/ankit.k_0" },
   { Icon: FaGithub, label: "GitHub", href: "https://github.com/ankit-0x" },
 ];
 

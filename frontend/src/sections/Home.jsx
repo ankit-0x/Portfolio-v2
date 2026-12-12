@@ -30,7 +30,7 @@ const socials = [
   {
     Icon: FaInstagram,
     label: 'Instagram',
-    href: 'https://www.instagram.com',
+    href: 'https://www.instagram.com/ankit.k_0',
   },
   {
     Icon: FaGithub,
