@@ -1,40 +1,41 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { motion } from 'framer-motion';
 import {
   FaXTwitter,
   FaLinkedinIn,
   FaGithub,
   FaYoutube,
   FaInstagram,
-} from "react-icons/fa6";
-import ParticleBackground from "../components/ParticlesBackground";
-import TechUniverse from "../components/TechUniverse";
+} from 'react-icons/fa6';
+import ParticleBackground from '../components/ParticlesBackground';
+import TechUniverse from '../components/TechUniverse';
 
 const socials = [
   {
     Icon: FaYoutube,
-    label: "YouTube",
-    href: "https://www.youtube.com",
+    label: 'YouTube',
+    href: 'https://www.youtube.com',
   },
   {
     Icon: FaXTwitter,
-    label: "X",
-    href: "https://x.com",
+    label: 'X',
+    href: 'https://x.com',
   },
   {
     Icon: FaLinkedinIn,
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/ankit-kumar-devsec/",
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/ankit-kumar-devsec/',
   },
+
   {
     Icon: FaInstagram,
-    label: "Instagram",
-    href: "https://www.instagram.com",
+    label: 'Instagram',
+    href: 'https://www.instagram.com',
   },
   {
     Icon: FaGithub,
-    label: "GitHub",
-    href: "https://github.com/ankit-0x",
+    label: 'GitHub',
+    href: 'https://github.com/ankit-0x',
   },
 ];
 
@@ -43,15 +44,15 @@ const glowVariants = {
   initial: {
     scale: 1,
     y: 0,
-    filter: "drop-shadow(0 0 0 rgba(0,0,0,0))",
+    filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))',
   },
   hover: {
     scale: 1.2,
     y: -3,
     filter:
-      "drop-shadow(0 0 8px rgba(0,212,255,0.9)) drop-shadow(0 0 18px rgba(59,130,246,0.8))",
+      'drop-shadow(0 0 8px rgba(0,212,255,0.9)) drop-shadow(0 0 18px rgba(59,130,246,0.8))',
     transition: {
-      type: "spring",
+      type: 'spring',
       stiffness: 300,
       damping: 15,
     },
@@ -66,11 +67,11 @@ const glowVariants = {
 const Home = React.forwardRef((props, ref) => {
   const roles = useMemo(
     () => [
-      "Full Stack Developer",
-      "MERN Stack Developer",
-      "Backend & AI Developer",
-      "PERN Stack Developer",
-      "Software Developer"
+      'Full Stack Developer',
+      'MERN Stack Developer',
+      'Backend & AI Developer',
+      'PERN Stack Developer',
+      'Software Developer',
     ],
     []
   );
@@ -92,9 +93,12 @@ const Home = React.forwardRef((props, ref) => {
         setIndex((p) => (p + 1) % roles.length);
       }, 150);
     } else {
-      timerRef.current = setTimeout(() => {
-        setSubIndex((v) => v + (deleting ? -1 : 1));
-      }, deleting ? 40 : 60);
+      timerRef.current = setTimeout(
+        () => {
+          setSubIndex((v) => v + (deleting ? -1 : 1));
+        },
+        deleting ? 40 : 60
+      );
     }
 
     return () => {
@@ -106,7 +110,7 @@ const Home = React.forwardRef((props, ref) => {
     <section
       ref={ref}
       id="home"
-      className="relative flex min-h-screen w-full items-center overflow-x-clip bg-black pt-24 pb-12 sm:pt-28 sm:pb-16 lg:py-20"
+      className="relative flex min-h-screen w-full max-w-full items-center overflow-hidden bg-black pt-24 pb-12 sm:pt-28 sm:pb-16 lg:py-20"
     >
       {/* Particle Background */}
       <ParticleBackground />
@@ -154,7 +158,7 @@ const Home = React.forwardRef((props, ref) => {
               <span
                 aria-hidden="true"
                 className="ml-1 inline-block w-[2px] animate-pulse bg-[#00d4ff] align-middle"
-                style={{ height: "1em" }}
+                style={{ height: '1em' }}
               />
             </motion.div>
 
@@ -238,12 +242,7 @@ const Home = React.forwardRef((props, ref) => {
         </motion.div>
 
         {/* RIGHT SECTION - TECH UNIVERSE */}
-        <motion.div
-          className="relative flex min-h-[320px] w-full items-center justify-center sm:min-h-[420px] lg:col-span-5 lg:min-h-[520px]"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.85 }}
-        >
+        <motion.div className="relative flex min-h-[320px] w-full items-center justify-center overflow-hidden sm:min-h-[420px] lg:col-span-5 lg:min-h-[520px]">
           <TechUniverse />
         </motion.div>
       </div>

@@ -1,19 +1,19 @@
-import React, { useEffect, useState, useRef, useMemo } from "react";
-import gsap from "gsap";
+import React, { useEffect, useState, useRef, useMemo } from 'react';
+import gsap from 'gsap';
 
 export default function IntroAnimation({ onFinish }) {
   const greetings = useMemo(
     () => [
-      "Hello",
-      "नमस्ते",
-      "सत श्री अकाल",
-      "केम छो",
-      "வணக்கம்",
-      "నమస్కారం",
-      "Hola",
-      "Bonjour",
-      "Ciao",
-      "Salam",
+      'Hello',
+      'नमस्ते',
+      'सत श्री अकाल',
+      'केम छो',
+      'வணக்கம்',
+      'నమస్కారం',
+      'Hola',
+      'Bonjour',
+      'Ciao',
+      'Salam',
     ],
     []
   );
@@ -21,7 +21,6 @@ export default function IntroAnimation({ onFinish }) {
   const [index, setIndex] = useState(0);
   const overlayRef = useRef(null);
   const greetingRef = useRef(null);
-  const pathRef = useRef(null);
 
   useEffect(() => {
     let stepTimer;
@@ -35,8 +34,8 @@ export default function IntroAnimation({ onFinish }) {
           opacity: 1,
           y: 0,
           duration: 0.2,
-          ease: "power2.out",
-          clearProps: "transform",
+          ease: 'power2.out',
+          clearProps: 'transform',
         }
       );
 
@@ -46,29 +45,14 @@ export default function IntroAnimation({ onFinish }) {
         }, 320);
       } else {
         exitTimer = setTimeout(() => {
-          const tl = gsap.timeline({
+          gsap.to(overlayRef.current, {
+            yPercent: -100,
+            duration: 1.1,
+            ease: 'power3.inOut',
             onComplete: () => {
               onFinish?.();
             },
           });
-
-          tl.to(overlayRef.current, {
-            y: "-100vh",
-            duration: 1.1,
-            ease: "power3.inOut",
-          });
-
-          if (pathRef.current) {
-            tl.to(
-              pathRef.current,
-              {
-                attr: { d: "M0,0 L0,300 Q720,900 1440,300 L1440,0 Z" },
-                duration: 1.1,
-                ease: "power3.inOut",
-              },
-              "<"
-            );
-          }
         }, 450);
       }
     }, overlayRef);
@@ -83,7 +67,9 @@ export default function IntroAnimation({ onFinish }) {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden text-white pointer-events-none"
+      className="fixed inset-0 z-[9999] flex items-center justify-center
+      overflow-hidden bg-black text-white pointer-events-none
+      w-screen h-[100dvh]"
     >
       <h1
         ref={greetingRef}
@@ -97,11 +83,7 @@ export default function IntroAnimation({ onFinish }) {
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
       >
-        <path
-          ref={pathRef}
-          fill="black"
-          d="M0,0 L0,900 L1440,900 L1440,0 Z"
-        />
+        <rect width="1440" height="900" fill="#000" />
       </svg>
     </div>
   );

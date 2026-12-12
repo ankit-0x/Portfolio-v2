@@ -9,27 +9,33 @@ const contactRoutes = require("./routes/contact");
 
 const app = express();
 
+
 const allowedOrigins = [
   process.env.CLIENT_URL,
-  ...(process.env.NODE_ENV !== "production" ? ["http://localhost:5173"] : []),
-].filter(Boolean);
+  ...(process.env.NODE_ENV !== 'production'
+    ? ['http://localhost:5173', 'http://127.0.0.1:5173']
+    : []),
+]
+  .filter(Boolean)
+  .map((url) => url.trim().replace(/\/+$/, ''));
 
 app.use(
   cors({
-    origin: function (origin, callback) {
-      // Allow requests with no origin (like curl, Postman, or server-to-server)
+    origin: (origin, callback) => {
       if (!origin) return callback(null, true);
 
       if (allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
-      return callback(new Error("Not allowed by CORS"));
+      console.warn('Blocked CORS origin:', origin);
+      return callback(new Error('Not allowed by CORS'));
     },
-    methods: ["GET", "POST"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  }),
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  })
 );
+
 
 app.use(express.json());
 
